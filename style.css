@@ -1,0 +1,272 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: radial-gradient(circle at top, #020617, #000);
+  color: #e5e7eb;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 72px;
+  background: rgba(2,6,23,0.85);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 42px;
+  z-index: 1000;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand h1 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.brand span {
+  color: #38bdf8;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  background: #38bdf8;
+  border-radius: 50%;
+}
+
+.menu {
+  display: flex;
+  gap: 26px;
+}
+
+.menu a {
+  color: #e5e7eb;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.highlight {
+  color: #38bdf8;
+}
+
+/* ===== HAMBURGER ===== */
+#toggle {
+  display: none;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hamburger span {
+  width: 26px;
+  height: 3px;
+  background: #38bdf8;
+  border-radius: 4px;
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  padding: 120px 20px 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.hero-content {
+  max-width: 760px;
+  text-align: center;
+  z-index: 2;
+}
+
+.pill {
+  display: inline-block;
+  background: rgba(56,189,248,0.15);
+  color: #38bdf8;
+  padding: 8px 18px;
+  border-radius: 20px;
+  margin-bottom: 22px;
+  font-size: 14px;
+}
+
+.hero h2 {
+  font-size: 44px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.hero h2 span {
+  color: #38bdf8;
+}
+
+.hero p {
+  color: #cbd5f5;
+  margin-bottom: 34px;
+}
+
+.hero-action {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ===== BUTTON ===== */
+.btn {
+  padding: 14px 34px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.primary {
+  background: linear-gradient(90deg, #38bdf8, #0ea5e9);
+  color: #020617;
+}
+
+.secondary {
+  border: 1px solid rgba(56,189,248,0.4);
+  color: #38bdf8;
+}
+
+.glow {
+  background: linear-gradient(90deg, #38bdf8, #0ea5e9);
+  color: #020617;
+  box-shadow: 0 0 40px rgba(56,189,248,0.9);
+}
+
+/* ===== GLOW ===== */
+.hero-glow {
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  background: rgba(56,189,248,0.15);
+  filter: blur(120px);
+  border-radius: 50%;
+}
+
+/* ===== ABOUT ===== */
+.about {
+  padding: 100px 20px;
+  max-width: 800px;
+  margin: auto;
+  text-align: center;
+}
+
+.about h3 {
+  font-size: 30px;
+  margin-bottom: 18px;
+}
+
+/* ===== BENEFIT ===== */
+.benefit {
+  padding: 80px 20px;
+}
+
+.benefit-grid {
+  max-width: 1000px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+  gap: 26px;
+}
+
+.benefit-card {
+  background: rgba(15,23,42,0.85);
+  padding: 30px;
+  border-radius: 18px;
+  border: 1px solid rgba(56,189,248,0.2);
+}
+
+/* ===== CTA ===== */
+.cta {
+  padding: 120px 20px;
+}
+
+.cta-box {
+  max-width: 720px;
+  margin: auto;
+  text-align: center;
+  background: rgba(15,23,42,0.85);
+  padding: 60px;
+  border-radius: 26px;
+  border: 1px solid rgba(56,189,248,0.3);
+}
+
+.cta-box h3 {
+  font-size: 32px;
+  margin-bottom: 16px;
+}
+
+.cta-box p {
+  margin-bottom: 30px;
+  color: #cbd5f5;
+}
+
+.note {
+  display: block;
+  margin-top: 16px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  padding: 30px;
+  color: #64748b;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+
+  .menu {
+    position: absolute;
+    top: 72px;
+    left: 0;
+    width: 100%;
+    background: rgba(2,6,23,0.95);
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 30px 0;
+    display: none;
+  }
+
+  #toggle:checked + .hamburger + .menu {
+    display: flex;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .hero h2 {
+    font-size: 28px;
+  }
+
+  .cta-box {
+    padding: 36px 22px;
+  }
+}
